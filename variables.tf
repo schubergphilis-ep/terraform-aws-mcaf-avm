@@ -1,6 +1,7 @@
 variable "account" {
   type = object({
     alias_prefix = optional(string)
+    color        = optional(string)
     contact_billing = optional(object({
       email_address = string
       name          = string
@@ -27,7 +28,12 @@ variable "account" {
     sso_firstname            = optional(string, "AWS Control Tower")
     sso_lastname             = optional(string, "Admin")
   })
-  description = "AWS account settings"
+  description = "AWS account settings. Set `color` to show the account in a specific color in the AWS Management Console navigation bar (one of: none, pink, purple, darkBlue, lightBlue, teal, green, yellow, orange, red)."
+
+  validation {
+    condition     = var.account.color == null || contains(["none", "pink", "purple", "darkBlue", "lightBlue", "teal", "green", "yellow", "orange", "red"], coalesce(var.account.color, "none"))
+    error_message = "Account color must be one of: none, pink, purple, darkBlue, lightBlue, teal, green, yellow, orange, red."
+  }
 }
 
 variable "account_provider_roles" {

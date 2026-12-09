@@ -89,7 +89,7 @@ data "aws_iam_policy_document" "account_plan_role" {
 
   statement {
     sid       = "AvmModuleReads"
-    actions   = ["iam:Get*", "iam:List*", "account:GetAlternateContact"]
+    actions   = ["iam:Get*", "iam:List*", "account:GetAlternateContact", "uxc:GetAccountCustomizations"]
     resources = ["*"]
   }
 }
@@ -129,6 +129,16 @@ resource "aws_iam_account_alias" "alias" {
   provider = aws.account
 
   account_alias = var.account.alias_prefix != null ? "${var.account.alias_prefix}${var.name}" : var.name
+}
+
+# The UXC API is global (always us-east-1) and only acts on the calling account, hence the account provider.
+# There is no delete API: destroying this resource resets the account color to `none`.
+resource "aws_uxc_account_customizations" "default" {
+  count = var.account.color == null ? 0 : 1
+
+  provider = aws.account
+
+  account_color = var.account.color
 }
 
 resource "aws_account_alternate_contact" "billing" {
