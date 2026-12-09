@@ -28,7 +28,7 @@ variable "account" {
     sso_firstname            = optional(string, "AWS Control Tower")
     sso_lastname             = optional(string, "Admin")
   })
-  description = "AWS account settings. Set `color` to show the account in a specific color in the AWS Management Console navigation bar (one of: none, pink, purple, darkBlue, lightBlue, teal, green, yellow, orange, red)."
+  description = "AWS account settings"
 
   validation {
     condition     = var.account.color == null || contains(["none", "pink", "purple", "darkBlue", "lightBlue", "teal", "green", "yellow", "orange", "red"], coalesce(var.account.color, "none"))

@@ -17,7 +17,6 @@ module "aws_account" {
   name   = "my-aws-account"
 
   account = {
-    color               = "red"
     email               = "my-aws-account@email.com"
     environment         = "prod"
     organizational_unit = "Production"
