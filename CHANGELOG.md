@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [11.4.0](https://github.com/schubergphilis-ep/terraform-aws-mcaf-avm/compare/v11.3.0...v11.4.0) (2026-12-10)
+
+
+### 🚀 Features
+
+* add option to set the AWS account color ([#16](https://github.com/schubergphilis-ep/terraform-aws-mcaf-avm/issues/16)) ([136b5a2](https://github.com/schubergphilis-ep/terraform-aws-mcaf-avm/commit/136b5a2471f37d07b968935d1363cfc02d463bf6))
+
 ## [11.3.0](https://github.com/schubergphilis-ep/terraform-aws-mcaf-avm/compare/v11.2.0...v11.3.0) (2026-11-25)
 
 
