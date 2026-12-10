@@ -1,6 +1,7 @@
 variable "account" {
   type = object({
     alias_prefix = optional(string)
+    color        = optional(string)
     contact_billing = optional(object({
       email_address = string
       name          = string
@@ -28,6 +29,11 @@ variable "account" {
     sso_lastname             = optional(string, "Admin")
   })
   description = "AWS account settings"
+
+  validation {
+    condition     = var.account.color == null || contains(["none", "pink", "purple", "darkBlue", "lightBlue", "teal", "green", "yellow", "orange", "red"], coalesce(var.account.color, "none"))
+    error_message = "Account color must be one of: none, pink, purple, darkBlue, lightBlue, teal, green, yellow, orange, red."
+  }
 }
 
 variable "account_provider_roles" {
