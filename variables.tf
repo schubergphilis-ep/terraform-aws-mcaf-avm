@@ -73,6 +73,7 @@ variable "authentication_settings" {
     role_name                        = optional(string, "TFEPipeline") # base role name for the tfe_workspace or project, never inherited by additional workspaces
     scope                            = optional(string, "workspace")   # either "project" or "workspace"
     set_terraform_role_arn_variables = optional(bool, true)
+    site_address                     = optional(string, "app.terraform.io")
 
     permissions_boundaries = optional(object({
       workspace_boundary      = string
@@ -124,11 +125,16 @@ variable "authentication_settings" {
     })
   })
   default     = {}
-  description = "TFE AWS authentication settings. `scope` determines where the pipeline IAM roles are created: \"project\" creates a single set of roles shared by every workspace in the project, \"workspace\" creates a set of roles per workspace. `role_name` is the base role name for the default workspace's roles and, unless `tfe_project.role_name` overrides it, for the project-scoped roles too."
+  description = "TFE AWS authentication settings. `scope` determines where the pipeline IAM roles are created: \"project\" creates a single set of roles shared by every workspace in the project, \"workspace\" creates a set of roles per workspace. `role_name` is the base role name for the default workspace's roles and, unless `tfe_project.role_name` overrides it, for the project-scoped roles too. `site_address` is the hostname, without scheme, of HCP Terraform or the Terraform Enterprise instance the workspaces run on; the OIDC provider and the pipeline role trust policies are created for it."
 
   validation {
     condition     = contains(["project", "workspace"], var.authentication_settings.scope)
     error_message = "Authentication scope must be either \"project\" or \"workspace\"."
+  }
+
+  validation {
+    condition     = can(regex("^[^/:]+$", var.authentication_settings.site_address))
+    error_message = "Authentication site_address must be a hostname without scheme or path, e.g. \"tfe.example.com\"."
   }
 }
 
