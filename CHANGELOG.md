@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [11.5.0](https://github.com/schubergphilis-ep/terraform-aws-mcaf-avm/compare/v11.4.0...v11.5.0) (2026-12-13)
+
+
+### 🚀 Features
+
+* add authentication_settings.site_address for Terraform Enterprise ([#18](https://github.com/schubergphilis-ep/terraform-aws-mcaf-avm/issues/18)) ([5d214ea](https://github.com/schubergphilis-ep/terraform-aws-mcaf-avm/commit/5d214ea1ff8ddaaefa209d3b1d83387348f61599))
+
 ## [11.4.0](https://github.com/schubergphilis-ep/terraform-aws-mcaf-avm/compare/v11.3.0...v11.4.0) (2026-12-10)
 
 
