@@ -177,7 +177,7 @@ resource "aws_account_alternate_contact" "security" {
 }
 
 data "tls_certificate" "oidc_certificate" {
-  url = "https://app.terraform.io"
+  url = "https://${var.authentication_settings.site_address}"
 }
 
 resource "aws_iam_openid_connect_provider" "tfc_provider" {
@@ -333,6 +333,7 @@ module "tfe_project_auth" {
     provider_arn  = aws_iam_openid_connect_provider.tfc_provider.arn
     project_scope = true
     project_name  = tfe_project.default[0].name
+    site_address  = var.authentication_settings.site_address
   }
 
   role_settings = {
@@ -447,7 +448,10 @@ module "tfe_workspace" {
   workspace_tags                               = var.tfe_workspace.workspace_tags
 
   authentication = var.authentication_settings.scope == "workspace" ? {
-    oidc_settings = { provider_arn = aws_iam_openid_connect_provider.tfc_provider.arn }
+    oidc_settings = {
+      provider_arn = aws_iam_openid_connect_provider.tfc_provider.arn
+      site_address = var.authentication_settings.site_address
+    }
 
     role_settings = {
       name                             = var.authentication_settings.role_name
@@ -510,7 +514,10 @@ module "additional_tfe_workspaces" {
   workspace_tags                               = each.value.workspace_tags
 
   authentication = coalesce(each.value.override_authentication_settings.scope, var.authentication_settings.scope) == "workspace" ? {
-    oidc_settings = { provider_arn = aws_iam_openid_connect_provider.tfc_provider.arn }
+    oidc_settings = {
+      provider_arn = aws_iam_openid_connect_provider.tfc_provider.arn
+      site_address = var.authentication_settings.site_address
+    }
 
     // Every setting falls back to `authentication_settings` when the workspace does not override it,
     // except the role name: it must be unique per role, so it is never inherited. Left unset, the
